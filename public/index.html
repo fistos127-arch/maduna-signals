@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Live forex signals dashboard with EMA, RSI, momentum and ATR based entries."
+    />
+    <title>Maduna Signals — Live Forex Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22">
+              <path
+                d="M3 17.5 8.5 12l3.5 3.5L21 6.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path d="M16 6.5h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <div class="brand__text">
+            <strong>Maduna Signals</strong>
+            <span>Live forex dashboard</span>
+          </div>
+        </div>
+
+        <div class="status" role="status" aria-live="polite">
+          <span id="connection-dot" class="status__dot status__dot--connecting" aria-hidden="true"></span>
+          <span id="connection-label">Connecting…</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="shell">
+      <section class="overview" aria-labelledby="overview-title">
+        <div class="overview__head">
+          <div>
+            <h1 id="overview-title">Market signals</h1>
+            <p id="source-line" class="muted">Waiting for market data…</p>
+          </div>
+          <div class="clock">
+            <div class="clock__row">
+              <span class="muted">Updated</span>
+              <strong id="updated-at">—</strong>
+            </div>
+            <div class="clock__row">
+              <span class="muted">Next update in</span>
+              <strong id="countdown">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="notice" class="notice" hidden></div>
+
+        <div class="stats" aria-label="Signal summary">
+          <div class="stat stat--buy">
+            <span class="stat__label">Buy</span>
+            <strong id="count-buy" class="stat__value">0</strong>
+            <span class="stat__meta">bullish setups</span>
+          </div>
+          <div class="stat stat--wait">
+            <span class="stat__label">Wait</span>
+            <strong id="count-wait" class="stat__value">0</strong>
+            <span class="stat__meta">no clear edge</span>
+          </div>
+          <div class="stat stat--sell">
+            <span class="stat__label">Sell</span>
+            <strong id="count-sell" class="stat__value">0</strong>
+            <span class="stat__meta">bearish setups</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Signal filters">
+        <div class="segmented" role="group" aria-label="Filter by direction">
+          <button type="button" class="seg is-active" data-filter="ALL" aria-pressed="true">All</button>
+          <button type="button" class="seg" data-filter="BUY" aria-pressed="false">Buy</button>
+          <button type="button" class="seg" data-filter="WAIT" aria-pressed="false">Wait</button>
+          <button type="button" class="seg" data-filter="SELL" aria-pressed="false">Sell</button>
+        </div>
+
+        <div class="toolbar__right">
+          <label class="field">
+            <span class="sr-only">Search pairs</span>
+            <input id="search" type="search" placeholder="Search pairs…" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span class="sr-only">Sort signals</span>
+            <select id="sort">
+              <option value="score">Highest score</option>
+              <option value="confidence">Confidence</option>
+              <option value="change">Top movers</option>
+              <option value="pair">Pair name</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section id="grid" class="grid" aria-label="Forex pair signals" aria-live="polite">
+        <p class="empty">Loading signals…</p>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Signals are generated from technical indicators and are informational only — not financial advice.
+          Prices and indicators may be delayed. Always verify with your broker before trading.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
