@@ -12,7 +12,8 @@ Live forex signal dashboard built with a zero-dependency Node.js backend and a p
 
 ## Requirements
 
-- Node.js 18+ (tested on Node 22)
+- Node.js 18+ (tested on Node 22; see `.nvmrc`)
+- Environment variables are set in your shell (see `.env.example`); the server reads `PORT`
 
 ## Run
 
